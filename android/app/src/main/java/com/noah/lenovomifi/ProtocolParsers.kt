@@ -54,6 +54,8 @@ object ProtocolParsers {
     private val SAFE_EXACT_AT = setOf("AT", "ATE0", "ATE1", "ATI", "ATQ0", "ATV1")
     private val BLOCKED_AT_PREFIXES = listOf(
         "ATD",
+        "AT+EUICC=",
+        "AT+SIMCROSS=",
         "AT+FORMAT",
         "AT+RMFILE",
         "AT+RMTREE",

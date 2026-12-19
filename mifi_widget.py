@@ -1969,6 +1969,8 @@ def run_gui(monitor: MiFiMonitor, start_mini: bool = False, self_test: bool = Fa
             QtWidgets.QApplication.quit()
 
         def _save_state(self) -> None:
+            if self_test:
+                return
             save_ui_state(
                 {
                     "x": self.x(),

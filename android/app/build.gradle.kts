@@ -62,7 +62,7 @@ android {
 }
 
 val syncPanelAssets by tasks.registering(Copy::class) {
-    val widgetRoot = rootProject.file("../lenovo-mifi-web")
+    val widgetRoot = rootProject.file("..")
     into(layout.projectDirectory.dir("src/main/assets/panel_ui"))
     from(File(widgetRoot, "panel_ui")) {
         include("index.html", "styles.css", "app.js")

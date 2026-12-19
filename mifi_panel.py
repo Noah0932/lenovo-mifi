@@ -2396,10 +2396,14 @@ def run_self_test() -> int:
 
         with opener.open(f"{base}/api/overview", timeout=10) as r:
             ov = json.loads(r.read().decode("utf-8"))
+            conn_info = ov.get("connection", {}) if isinstance(ov, dict) else {}
+            conn_mode = conn_info.get("mode")
+            reachable = bool(conn_info.get("reachable"))
+            has_pw = bool(ov.get("has_saved_password"))
             checks["/api/overview"] = {
                 "status": r.status,
-                "reachable": ov.get("connection", {}).get("reachable"),
-                "mode": ov.get("connection", {}).get("mode"),
+                "reachable": reachable,
+                "mode": conn_mode,
                 "network": ov.get("dashboard", {}).get("network_label"),
                 "rsrp_dbm": ov.get("dashboard", {}).get("rsrp_dbm"),
                 "band": ov.get("dashboard", {}).get("band"),
@@ -2413,7 +2417,9 @@ def run_self_test() -> int:
                 "enabled_bands": (ov.get("engineering", {}).get("band_lock") or {}).get("enabled_bands"),
                 "auth_error": ov.get("auth_error"),
             }
-            if r.status != 200 or not ov.get("connection", {}).get("reachable"):
+            if r.status != 200 or "connection" not in ov:
+                ok_all = False
+            elif conn_mode in ("usb", "wifi") and not reachable:
                 ok_all = False
 
         with opener.open(f"{base}/api/esim/status", timeout=8) as r:
@@ -2438,15 +2444,49 @@ def run_self_test() -> int:
             if r.status != 200 or not bb.get("ok"):
                 ok_all = False
 
-        with opener.open(f"{base}/api/sms?page=1", timeout=8) as r:
-            sms = json.loads(r.read().decode("utf-8"))
-            checks["/api/sms?page=1"] = {
-                "status": r.status,
-                "ok": sms.get("ok"),
-                "total_records": sms.get("total_records"),
-            }
-            if r.status != 200 or not sms.get("ok"):
-                ok_all = False
+        if reachable:
+            try:
+                with opener.open(f"{base}/api/sms?page=1", timeout=8) as r:
+                    sms = json.loads(r.read().decode("utf-8"))
+                    checks["/api/sms?page=1"] = {
+                        "status": r.status,
+                        "ok": sms.get("ok"),
+                        "total_records": sms.get("total_records"),
+                    }
+                    if r.status != 200 or not sms.get("ok"):
+                        ok_all = False
+            except urllib.error.HTTPError as err:
+                if err.code == 401 and not has_pw:
+                    checks["/api/sms?page=1"] = {
+                        "status": 401,
+                        "auth_required": True,
+                        "ok": True,
+                    }
+                else:
+                    checks["/api/sms?page=1"] = {"status": err.code, "ok": False}
+                    ok_all = False
+        else:
+            checks["/api/sms?page=1"] = {"skipped_offline": True, "ok": True}
+
+        from diag_at import validate_safe_at
+
+        def _is_at_allowed(cmd: str) -> bool:
+            try:
+                validate_safe_at(cmd)
+                return True
+            except ValueError:
+                return False
+
+        at_ok = (
+            all(_is_at_allowed(c) for c in ("AT", "AT+CSQ", "AT^NETSCAN=20,-110,0"))
+            and all(
+                not _is_at_allowed(c)
+                for c in ("ATDMZ?", "ATD*99#", "AT+SSYS=2", "AT+SSYS=3", "AT+FORMAT", "AT+EUICC=1")
+            )
+        )
+        checks["at_safety_guard"] = {"ok": at_ok}
+        if not at_ok:
+            ok_all = False
 
         # CSRF check: POST without X-MiFi-Panel header MUST return 403
         req = urllib.request.Request(

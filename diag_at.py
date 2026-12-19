@@ -67,6 +67,8 @@ _BENCH_STATE: dict[str, Any] = {
 _SAFE_EXACT_AT = frozenset({"AT", "ATE0", "ATE1", "ATI", "ATQ0", "ATV1"})
 _BLOCKED_AT_PREFIXES = (
     "ATD",
+    "AT+EUICC=",
+    "AT+SIMCROSS=",
     "AT+FORMAT",
     "AT+RMFILE",
     "AT+RMTREE",
