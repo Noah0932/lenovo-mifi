@@ -1,0 +1,7 @@
+# Auto-bind Linux 'option' serial driver ONLY to vendor-specific (0xff) interfaces
+# of Lenovo Unisoc 4G Pocket Wi-Fi (1782:4d27), leaving rndis_host (0x02/0x0a) untouched.
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1782", ATTR{idProduct}=="4d27", RUN+="/bin/sh -c '/sbin/modprobe option && printf \"1782 4d27 ff\n\" > /sys/bus/usb-serial/drivers/option1/new_id 2>/dev/null || true'"
+
+# Stable symlinks and desktop seat access (uaccess) for interface 02 (telemetry) and interface 03 (SPRD DIAG / AT tunnel)
+ACTION=="add|change", SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ENV{ID_VENDOR_ID}=="1782", ENV{ID_MODEL_ID}=="4d27", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess", SYMLINK+="lenovo-mifi-telemetry"
+ACTION=="add|change", SUBSYSTEM=="tty", KERNEL=="ttyUSB*", ENV{ID_VENDOR_ID}=="1782", ENV{ID_MODEL_ID}=="4d27", ENV{ID_USB_INTERFACE_NUM}=="03", TAG+="uaccess", SYMLINK+="lenovo-mifi-diag"

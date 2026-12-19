@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unisoc UIS8310/UMS9117 Lenovo 4G MiFi (0x1782:0x4D27) -->
+    <usb-device vendor-id="6018" product-id="19751" />
+</resources>

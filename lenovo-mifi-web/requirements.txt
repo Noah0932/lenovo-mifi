@@ -1,0 +1,3 @@
+# mifi_panel.py, diag_at.py, and `mifi_widget.py --cli` use Python 3.9+ standard library only.
+# PySide6 is required for the desktop floating widget GUI (`mifi_widget.py`):
+PySide6>=6.5.0

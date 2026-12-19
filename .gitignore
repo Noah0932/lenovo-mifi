@@ -1,0 +1,35 @@
+# Local agent rules (kept locally only)
+/AGENTS.md
+
+# Router backups & live device snapshots (contain sensitive config/SMS/stock WebUI)
+lenovo-mifi-web/backups/
+backups/
+*.tar.gz
+
+# Android release signing keys & local SDK paths
+lenovo-mifi-android/keystore/
+keystore/
+*.p12
+*.jks
+*.keystore
+signing.properties
+local.properties
+
+# Build outputs, release binaries & Gradle synced assets
+*.apk
+*.aab
+lenovo-mifi-android/.gradle/
+lenovo-mifi-android/.kotlin/
+lenovo-mifi-android/build/
+lenovo-mifi-android/app/build/
+lenovo-mifi-android/app/src/main/assets/panel_ui/
+
+# Python / OS / IDE temporaries
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+*.swp

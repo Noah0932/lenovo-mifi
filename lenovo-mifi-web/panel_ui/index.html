@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>随身网络</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <script>
+    try {
+      const t = localStorage.getItem("mifi_theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=13">
+</head>
+<body>
+  <div class="settings-window">
+    <aside class="sidebar">
+      <div class="topbar-row">
+        <div class="device-card">
+          <img src="/icon.svg" alt="" width="34" height="34" class="device-icon">
+          <div class="device-meta">
+            <div class="device-name">随身网络</div>
+            <div class="device-status" aria-live="polite">
+              <span class="status-dot" id="header-dot" aria-hidden="true"></span>
+              <span id="header-pill-text">正在连接…</span>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-top-actions mobile-only">
+          <button type="button" id="btn-mobile-refresh" class="icon-btn" aria-label="刷新数据">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 9a5.5 5.5 0 1 1-1.6-3.9L14.8 7"/><path d="M14.8 3.6V7h-3.4"/></svg>
+          </button>
+          <button type="button" id="btn-mobile-prefs" class="icon-btn" aria-label="外观与刷新设置" aria-expanded="false" aria-controls="sidebar-footer">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.2h12M3 9h12M3 12.8h12"/><circle cx="6.2" cy="5.2" r="1.5" fill="var(--bg-sidebar)"/><circle cx="11.8" cy="9" r="1.5" fill="var(--bg-sidebar)"/><circle cx="7.6" cy="12.8" r="1.5" fill="var(--bg-sidebar)"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="设置分类">
+        <button type="button" class="nav-item" id="tab-overview" data-panel="panel-overview" data-hash="overview" aria-current="page">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.2" y="2.2" width="5.8" height="5.8" rx="1.6"/><rect x="10" y="2.2" width="5.8" height="5.8" rx="1.6"/><rect x="2.2" y="10" width="5.8" height="5.8" rx="1.6"/><rect x="10" y="10" width="5.8" height="5.8" rx="1.6"/></svg>
+          <span>概览</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-esim" data-panel="panel-esim" data-hash="esim">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5h5.2L14 6.3v8.2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z"/><rect x="6.5" y="8.2" width="5" height="4.6" rx="0.9"/><path d="M9 8.2v4.6M6.5 10.5h5"/></svg>
+          <span>实体 eSIM</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-cellular" data-panel="panel-cellular" data-hash="cellular">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 13.8V11M6.9 13.8V8.6M10.8 13.8V6.2M14.7 13.8V3.6"/></svg>
+          <span>移动网络</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-rf" data-panel="panel-rf" data-hash="rf">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.6" r="1.4"/><path d="M9 8v7M6.3 15h5.4M5.4 4.2a5.1 5.1 0 0 0 0 4.8M12.6 4.2a5.1 5.1 0 0 1 0 4.8M3.3 2.5a7.9 7.9 0 0 0 0 8.2M14.7 2.5a7.9 7.9 0 0 1 0 8.2"/></svg>
+          <span>锁频与基站</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-wifi" data-panel="panel-wifi" data-hash="wifi">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.4 6.9a9.6 9.6 0 0 1 13.2 0M5.2 9.8a5.8 5.8 0 0 1 7.6 0M7.9 12.6a1.9 1.9 0 0 1 2.2 0"/><circle cx="9" cy="14.2" r="0.6" fill="currentColor" stroke="none"/></svg>
+          <span>无线热点</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-sms" data-panel="panel-sms" data-hash="sms">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.2 4.2h11.6a1 1 0 0 1 1 1v6.6a1 1 0 0 1-1 1H7.4L4 15.2v-2.4h-.8a1 1 0 0 1-1-1V5.2a1 1 0 0 1 1-1Z"/></svg>
+          <span>短信与 USSD</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-lan" data-panel="panel-lan" data-hash="lan">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6.5" y="2.4" width="5" height="3.4" rx="0.9"/><rect x="2" y="12" width="4.8" height="3.4" rx="0.9"/><rect x="11.2" y="12" width="4.8" height="3.4" rx="0.9"/><path d="M9 5.8v3.1M4.4 12V9.8a0.9 0.9 0 0 1 0.9-0.9h7.4a0.9 0.9 0 0 1 0.9 0.9V12"/></svg>
+          <span>局域网与安全</span>
+        </button>
+
+        <button type="button" class="nav-item" id="tab-system" data-panel="panel-system" data-hash="system">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.6"/><path d="M9 2.3v1.6M9 14.1v1.6M2.3 9h1.6M14.1 9h1.6M4.2 4.2l1.2 1.2M12.6 12.6l1.2 1.2M13.8 4.2l-1.2 1.2M5.4 12.6l-1.2 1.2"/></svg>
+          <span>系统与备份</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer" id="sidebar-footer">
+        <div class="sidebar-sync-row">
+          <label class="sidebar-refresh-toggle">
+            <span>自动刷新</span>
+            <input type="checkbox" id="auto-refresh-toggle" switch role="switch" checked>
+          </label>
+          <button type="button" id="btn-refresh" class="btn btn-secondary btn-xs">刷新</button>
+        </div>
+
+        <div class="theme-segmented" role="group" aria-label="外观模式">
+          <button type="button" data-theme-val="auto" aria-pressed="true">自动</button>
+          <button type="button" data-theme-val="light" aria-pressed="false">浅色</button>
+          <button type="button" data-theme-val="dark" aria-pressed="false">深色</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content-area">
+      <div class="content-column">
+        <div id="conn-banner" class="banner banner-bar" role="alert" hidden>
+          <span id="conn-banner-text"></span>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-banner-usb" hidden>授权 USB OTG</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-banner-login">连接与密码</button>
+          </div>
+        </div>
+
+        <!-- 1. 概览 -->
+        <section class="pane" id="panel-overview" aria-labelledby="tab-overview">
+          <h1 class="pane-title">概览</h1>
+
+          <div class="stat-strip">
+            <div class="stat-tile">
+              <div class="stat-top">
+                <span class="stat-label">信号</span>
+                <span class="badge" id="ov-signal-quality">--</span>
+              </div>
+              <div class="stat-main"><span class="stat-value" id="ov-rsrp">--</span><span class="stat-unit">dBm</span></div>
+              <div class="stat-sub" id="ov-signal-meta">Band -- · SINR --</div>
+            </div>
+
+            <div class="stat-tile">
+              <div class="stat-top">
+                <span class="stat-label">累计流量</span>
+                <span class="badge muted" id="ov-speed">--</span>
+              </div>
+              <div class="stat-main"><span class="stat-value" id="ov-traffic-total">--</span></div>
+              <div class="stat-sub" id="ov-traffic-split">有线 -- · 无线 --</div>
+            </div>
+
+            <div class="stat-tile">
+              <div class="stat-top">
+                <span class="stat-label">电量</span>
+                <span class="badge muted" id="ov-charge-state">--</span>
+              </div>
+              <div class="stat-main"><span class="stat-value" id="ov-battery">--</span><span class="stat-unit">%</span></div>
+              <div class="stat-sub" id="ov-battery-sub">--</div>
+            </div>
+
+            <div class="stat-tile">
+              <div class="stat-top">
+                <span class="stat-label">终端</span>
+                <span class="badge muted" id="ov-conn-mode">--</span>
+              </div>
+              <div class="stat-main"><span class="stat-value" id="ov-clients">--</span><span class="stat-unit">台</span></div>
+              <div class="stat-sub" id="ov-uptime">运行 --</div>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">SIM 卡通道</h2>
+            </div>
+            <form id="form-sim" class="settings-group">
+              <div class="setting-row">
+                <span class="row-label">当前启用卡槽</span>
+                <div class="row-control">
+                  <fieldset class="segmented-radios" aria-label="选择启用的 SIM 卡槽">
+                    <label class="seg-opt"><input type="radio" name="sim_slot" value="0"><span>内置移动</span></label>
+                    <label class="seg-opt"><input type="radio" name="sim_slot" value="1"><span>内置 CMHK</span></label>
+                    <label class="seg-opt"><input type="radio" name="sim_slot" value="2"><span>外置卡</span></label>
+                  </fieldset>
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-sim-apply">切换</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="sim-disable-cmhk">
+                  <span class="row-label">禁用内置 CMHK (eSIM2)</span>
+                  <span class="row-sub">屏蔽内置 CMLINK 漫游卡，防止手动误点或无信号自动切入导致断网</span>
+                </label>
+                <input type="checkbox" id="sim-disable-cmhk" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="sim-disable-ext">
+                  <span class="row-label">禁用外置插拔卡</span>
+                  <span class="row-sub">屏蔽机身外置卡槽入口与实体 eSIM 自动切卡</span>
+                </label>
+                <input type="checkbox" id="sim-disable-ext" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="sim-autoswitch">
+                  <span class="row-label">无服务自动回跳内置卡</span>
+                  <span class="row-sub" id="sim-autoswitch-sub">关闭可锁死外置 eSIM 与弱信号频段，防止约 35 秒无网自动切回内置卡</span>
+                </label>
+                <input type="checkbox" id="sim-autoswitch" name="auto_switch" switch role="switch">
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">连接详情</h2>
+            </div>
+            <div class="settings-group">
+              <dl class="kv-list">
+                <div class="kv-row">
+                  <dt>运营商与制式</dt>
+                  <dd id="ov-network">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>连接方式</dt>
+                  <dd id="ov-conn-detail">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>热点名称</dt>
+                  <dd id="ov-ssid">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>基站分配 IP</dt>
+                  <dd id="ov-wan-ip" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>网关地址</dt>
+                  <dd id="ov-gw-ip" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>本机 IPv4</dt>
+                  <dd id="ov-local-v4" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>本机 IPv6</dt>
+                  <dd id="ov-local-v6" class="mono wrap-anywhere">--</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 实体 eSIM -->
+        <section class="pane" id="panel-esim" aria-labelledby="tab-esim" hidden>
+          <h1 class="pane-title">实体 eSIM</h1>
+
+          <div class="group-section">
+            <div class="settings-group">
+              <div class="setting-row row-wrap">
+                <div class="row-copy">
+                  <span class="row-label" id="esim-slot-badge">当前卡槽：--</span>
+                  <span class="row-sub" id="esim-status-msg">正在检查卡槽状态…</span>
+                </div>
+                <div class="inline-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-esim-usb-grant" hidden>授权 USB OTG</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-esim-switch-ext" hidden>切到外置插拔卡</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-esim-force">强制读取</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-esim-refresh">刷新</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="esim-workspace" hidden>
+            <div class="group-section" id="esim-chip-bar">
+              <div class="group-header">
+                <h2 class="group-title">芯片信息</h2>
+              </div>
+              <div class="settings-group">
+                <div class="setting-row">
+                  <span class="row-label">芯片 EID</span>
+                  <div class="row-control">
+                    <span id="esim-eid" class="mono wrap-anywhere">••••••••</span>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-esim-toggle-id" aria-pressed="false">显示</button>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span class="row-label">可用空间</span>
+                  <span id="esim-free-nvm" class="row-value mono">--</span>
+                </div>
+                <div class="setting-row">
+                  <span class="row-label">通信通道</span>
+                  <span id="esim-driver" class="row-value mono">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="group-section">
+              <div class="group-header">
+                <h2 class="group-title">已安装套餐</h2>
+                <span class="badge muted" id="esim-prof-count">0 个</span>
+              </div>
+              <div id="esim-profiles-list" class="settings-group profile-group"></div>
+            </div>
+
+            <details class="settings-group disclosure-group" id="esim-dl-details">
+              <summary class="disclosure-summary">
+                <span>添加新 eSIM 套餐</span>
+                <span class="disclosure-chevron" aria-hidden="true"></span>
+              </summary>
+              <form id="form-esim-download" class="disclosure-body" novalidate>
+                <div class="setting-row">
+                  <label class="row-label" for="esim-lpa-code">LPA 激活码</label>
+                  <input type="text" id="esim-lpa-code" name="activation_code" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="LPA:1$...">
+                </div>
+                <div class="setting-row">
+                  <label class="row-label" for="esim-smdp">SM-DP+ 地址</label>
+                  <input type="text" id="esim-smdp" name="smdp" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="rsp.truphone.com">
+                </div>
+                <div class="setting-row">
+                  <label class="row-label" for="esim-mid">匹配码</label>
+                  <input type="text" id="esim-mid" name="matching_id" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="可选">
+                </div>
+                <div class="setting-row">
+                  <label class="row-label" for="esim-cc">确认码</label>
+                  <input type="text" id="esim-cc" name="confirm_code" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="可选">
+                </div>
+                <div class="group-footer">
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-esim-download">下载并写入</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        </section>
+
+        <!-- 3. 移动网络 -->
+        <section class="pane" id="panel-cellular" aria-labelledby="tab-cellular" hidden>
+          <h1 class="pane-title">移动网络</h1>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">月度流量配额</h2>
+              <span class="badge muted" id="quota-pct-badge">0%</span>
+            </div>
+            <form id="form-quota" class="settings-group" novalidate>
+              <div class="setting-row row-stack">
+                <div class="quota-summary-line">
+                  <span class="row-label" id="quota-summary-text">已用 -- / 总额 --</span>
+                  <span class="row-sub" id="quota-remaining-text">剩余 --</span>
+                </div>
+                <div class="quota-bar-track" aria-hidden="true">
+                  <div class="quota-bar-fill" id="quota-progress-fill" style="inline-size: 0%"></div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="quota-enabled">
+                  <span class="row-label">启用流量上限保护</span>
+                  <span class="row-sub">本机精确 64 位追踪（支持超过 2GB / 1500GB 大流量套餐）</span>
+                </label>
+                <input type="checkbox" id="quota-enabled" name="enabled" switch role="switch">
+              </div>
+              <div class="setting-row row-wrap">
+                <label class="row-label" for="quota-amount">套餐总额度</label>
+                <div class="row-control">
+                  <input type="text" id="quota-amount" name="amount" class="input-sm" inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="1500">
+                  <select id="quota-unit" name="unit" class="input-xs" aria-label="额度单位">
+                    <option value="GB">GB</option>
+                    <option value="MB">MB</option>
+                  </select>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-quota-1500">1500 GB</button>
+                </div>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-quota-save">保存配额</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">蜂窝数据</h2>
+            </div>
+            <form id="form-network" class="settings-group">
+              <div class="setting-row">
+                <label class="row-copy" for="net-data-open">
+                  <span class="row-label">移动数据</span>
+                  <span class="row-sub">关闭后仅保留热点与本地管理</span>
+                </label>
+                <input type="checkbox" id="net-data-open" name="data_open" switch role="switch" checked>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="net-roaming">
+                  <span class="row-label">数据漫游</span>
+                  <span class="row-sub">境外或漫游 eSIM 需开启</span>
+                </label>
+                <input type="checkbox" id="net-roaming" name="roaming" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <span class="row-label">首选制式</span>
+                <fieldset class="segmented-radios" aria-label="首选网络制式">
+                  <label class="seg-opt"><input type="radio" name="net_type" value="2" checked><span>4G 自动</span></label>
+                  <label class="seg-opt"><input type="radio" name="net_type" value="1"><span>仅 3G/2G</span></label>
+                </fieldset>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-net-save">保存</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">APN 接入点</h2>
+            </div>
+            <form id="form-apn" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="apn-name">配置名称</label>
+                <input type="text" id="apn-name" name="name" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="apn-apn">
+                  <span class="row-label">APN</span>
+                  <span class="field-error" id="apn-err" aria-live="polite"></span>
+                </label>
+                <input type="text" id="apn-apn" name="apn" required autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="apn-user">用户名</label>
+                <input type="text" id="apn-user" name="user" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="apn-pass">密码</label>
+                <div class="row-control">
+                  <input type="password" id="apn-pass" name="password" class="input-mid" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                  <button type="button" class="btn btn-ghost btn-xs toggle-secret" data-target="apn-pass" aria-pressed="false">显示</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="apn-auth">鉴权方式</label>
+                <select id="apn-auth" name="auth_type">
+                  <option value="0">无 (None)</option>
+                  <option value="1">PAP</option>
+                  <option value="2">CHAP</option>
+                  <option value="3">PAP / CHAP</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="apn-protocol">协议类型</label>
+                <select id="apn-protocol" name="protocol">
+                  <option value="IPV4V6">IPv4 / IPv6</option>
+                  <option value="IP">仅 IPv4</option>
+                  <option value="IPV6">仅 IPv6</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <span class="row-label">MCC / MNC</span>
+                <div class="row-control">
+                  <input type="text" id="apn-mcc" name="mcc" class="input-xs" inputmode="numeric" autocorrect="off" spellcheck="false" aria-label="MCC" placeholder="460">
+                  <input type="text" id="apn-mnc" name="mnc" class="input-xs" inputmode="numeric" autocorrect="off" spellcheck="false" aria-label="MNC" placeholder="00">
+                </div>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-apn-save">保存 APN</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. 锁频与基站 -->
+        <section class="pane" id="panel-rf" aria-labelledby="tab-rf" hidden>
+          <h1 class="pane-title">锁频与基站</h1>
+
+          <div id="rf-unavailable-banner" class="banner warn-banner banner-bar" hidden>
+            <span id="rf-unavailable-text">需通过 USB 连接解锁此功能</span>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-rf-usb-grant" hidden>授权 USB OTG</button>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title" id="cells-caption">服务小区与邻区</h2>
+              <div class="inline-actions">
+                <span class="badge muted" id="rf-temp-badge">温度 --</span>
+                <span class="badge muted" id="rf-cell-lock-badge">未锁定</span>
+              </div>
+            </div>
+            <div class="settings-group table-group">
+              <div tabindex="0" role="region" aria-labelledby="cells-caption" class="table-wrapper">
+                <table class="data-table cells-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">角色</th>
+                      <th scope="col">频段</th>
+                      <th scope="col">EARFCN</th>
+                      <th scope="col">PCI</th>
+                      <th scope="col">RSRP</th>
+                      <th scope="col">RSRQ</th>
+                      <th scope="col">TAC / CellID</th>
+                      <th scope="col" class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cells-tbody">
+                    <tr>
+                      <td colspan="8" class="empty-cell">等待 USB 数据…</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">LTE 频段锁定</h2>
+              <span class="badge muted" id="band-state-badge">--</span>
+            </div>
+            <form id="form-bands" class="settings-group">
+              <div class="setting-row row-wrap">
+                <span class="row-label">FDD</span>
+                <div class="band-pills" id="band-fdd-list">
+                  <label class="band-pill"><input type="checkbox" name="band" value="1"><span>B1</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="3"><span>B3</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="5"><span>B5</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="7"><span>B7</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="8"><span>B8</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="20"><span>B20</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="28"><span>B28</span></label>
+                </div>
+              </div>
+              <div class="setting-row row-wrap">
+                <span class="row-label">TDD</span>
+                <div class="band-pills" id="band-tdd-list">
+                  <label class="band-pill"><input type="checkbox" name="band" value="38"><span>B38</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="40"><span>B40</span></label>
+                  <label class="band-pill"><input type="checkbox" name="band" value="41"><span>B41</span></label>
+                </div>
+              </div>
+              <div class="group-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-bands-reset">恢复默认</button>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-bands-apply">应用</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">一键频段自动测速</h2>
+              <span class="badge muted" id="bench-status-badge">空闲</span>
+            </div>
+            <div class="settings-group table-group">
+              <div class="setting-row row-wrap">
+                <label class="row-copy" for="bench-autolock">
+                  <span class="row-label">测完自动锁定最快频段</span>
+                  <span class="row-sub" id="bench-progress-text">勾选上方 LTE 频段后点击开始，防 35 秒看门狗自动回滚</span>
+                </label>
+                <div class="row-control">
+                  <input type="checkbox" id="bench-autolock" switch role="switch" checked>
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-bench-start">测速已勾选频段</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-bench-stop" hidden>停止</button>
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-label="频段测速结果" class="table-wrapper">
+                <table class="data-table" id="bench-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">频段</th>
+                      <th scope="col">带宽 / 小区</th>
+                      <th scope="col">RSRP / RSRQ</th>
+                      <th scope="col">延迟</th>
+                      <th scope="col">下行速率</th>
+                      <th scope="col" class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bench-tbody">
+                    <tr>
+                      <td colspan="6" class="empty-cell">尚未运行测速</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">周围基站全景扫频 (NETSCAN)</h2>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-netscan">开始扫频</button>
+            </div>
+            <div class="settings-group table-group">
+              <div class="setting-row" id="netscan-note-row" hidden>
+                <span class="row-sub" id="netscan-note"></span>
+              </div>
+              <div tabindex="0" role="region" aria-label="基站扫频结果" class="table-wrapper">
+                <table class="data-table" id="netscan-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">来源</th>
+                      <th scope="col">频段</th>
+                      <th scope="col">EARFCN</th>
+                      <th scope="col">PCI</th>
+                      <th scope="col">RSRP</th>
+                      <th scope="col">附加信息</th>
+                      <th scope="col" class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="netscan-tbody">
+                    <tr>
+                      <td colspan="7" class="empty-cell">点击「开始扫频」探测周围 LTE 基站频点</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">频点与物理小区锁定</h2>
+            </div>
+            <form id="form-celllock" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="lock-earfcn">EARFCN 频点</label>
+                <input type="text" id="lock-earfcn" name="earfcn" class="input-sm" inputmode="numeric" autocorrect="off" spellcheck="false" placeholder="1300">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="lock-pci">
+                  <span class="row-label">物理小区 PCI</span>
+                  <span class="row-sub">可选，0–503</span>
+                  <span class="field-error" id="celllock-err" aria-live="polite"></span>
+                </label>
+                <input type="text" id="lock-pci" name="pci" class="input-sm" inputmode="numeric" autocorrect="off" spellcheck="false" placeholder="11">
+              </div>
+              <div class="group-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-cell-unlock">解除锁定</button>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-cell-lock">锁定小区</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 5. 无线热点 -->
+        <section class="pane" id="panel-wifi" aria-labelledby="tab-wifi" hidden>
+          <h1 class="pane-title">无线热点</h1>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">基本设置</h2>
+            </div>
+            <form id="form-wifi" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-copy" for="wifi-enabled">
+                  <span class="row-label">开启 Wi-Fi</span>
+                  <span class="row-sub">关闭后仅保留 USB 有线网络</span>
+                </label>
+                <input type="checkbox" id="wifi-enabled" name="wifi_enabled" switch role="switch" checked>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="wifi-ssid">
+                  <span class="row-label">热点名称 (SSID)</span>
+                  <span class="field-error" id="wifi-ssid-err" aria-live="polite"></span>
+                </label>
+                <input type="text" id="wifi-ssid" name="ssid" maxlength="31" required autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="wifi-password">
+                  <span class="row-label">WPA2 密码</span>
+                  <span class="field-error" id="wifi-pwd-err" aria-live="polite"></span>
+                </label>
+                <div class="row-control">
+                  <input type="password" id="wifi-password" name="password" class="input-mid" minlength="8" maxlength="60" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+                  <button type="button" class="btn btn-ghost btn-xs toggle-secret" data-target="wifi-password" aria-pressed="false">显示</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-hide">隐藏网络名称</label>
+                <input type="checkbox" id="wifi-hide" name="hide_ssid" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-max">最大连接设备</label>
+                <select id="wifi-max" name="max_clients" class="input-sm"></select>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-wifi-save">保存热点</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">硬件高级参数</h2>
+              <span class="badge muted" id="wifi-adv-badge">USB 可用</span>
+            </div>
+            <form id="form-wifi-adv" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-channel">2.4GHz 信道</label>
+                <select id="wifi-channel" name="channel" class="input-sm">
+                  <option value="0">自动</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="wifi-autooff">
+                  <span class="row-label">空闲自动关闭</span>
+                  <span class="row-sub">秒，0 表示不自动关闭</span>
+                </label>
+                <input type="text" id="wifi-autooff" name="auto_off_sec" class="input-sm" inputmode="numeric" autocorrect="off" spellcheck="false" placeholder="0">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-iso">AP 客户端隔离</label>
+                <input type="checkbox" id="wifi-iso" name="ap_isolation" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-dns1">主 DNS</label>
+                <input type="text" id="wifi-dns1" name="dns1" class="input-mid" inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="192.168.0.1">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-dns2">备 DNS</label>
+                <input type="text" id="wifi-dns2" name="dns2" class="input-mid" inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="223.5.5.5">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="wifi-country">无线国家 / 地区码</label>
+                <select id="wifi-country" name="country_code" class="input-sm">
+                  <option value="CN">CN (中国)</option>
+                  <option value="HK">HK (香港)</option>
+                  <option value="JP">JP (日本)</option>
+                  <option value="US">US (美国)</option>
+                  <option value="CA">CA (加拿大)</option>
+                  <option value="DE">DE (德国)</option>
+                </select>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-wifi-adv-save">应用参数</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title" id="devices-caption">在线终端</h2>
+              <span class="badge muted" id="devices-count-badge">0 台</span>
+            </div>
+            <div class="settings-group table-group">
+              <div tabindex="0" role="region" aria-labelledby="devices-caption" class="table-wrapper">
+                <table class="data-table" id="devices-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">IP / 接入</th>
+                      <th scope="col">MAC 地址</th>
+                      <th scope="col">累计流量 (↓ / ↑)</th>
+                      <th scope="col">限速</th>
+                      <th scope="col" class="col-actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="devices-tbody">
+                    <tr>
+                      <td colspan="5" class="empty-cell">暂无在线终端</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <details class="settings-group disclosure-group">
+            <summary class="disclosure-summary">
+              <span>MAC 黑名单过滤</span>
+              <span class="disclosure-chevron" aria-hidden="true"></span>
+            </summary>
+            <form id="form-mac" class="disclosure-body" novalidate>
+              <div class="setting-row">
+                <span class="row-label">过滤模式</span>
+                <fieldset class="segmented-radios" aria-label="过滤模式">
+                  <label class="seg-opt"><input type="radio" name="mac_status" value="0" checked><span>停用</span></label>
+                  <label class="seg-opt"><input type="radio" name="mac_status" value="2"><span>黑名单</span></label>
+                </fieldset>
+              </div>
+              <div class="setting-row row-stack">
+                <label class="row-label" for="mac-list">MAC 列表（每行一个，最多 10 条）</label>
+                <textarea id="mac-list" name="macs" rows="4" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="AA:BB:CC:DD:EE:FF"></textarea>
+                <span class="field-error" id="mac-list-err" aria-live="polite"></span>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-mac-save">应用规则</button>
+              </div>
+            </form>
+          </details>
+        </section>
+
+        <!-- 6. 短信与 USSD -->
+        <section class="pane" id="panel-sms" aria-labelledby="tab-sms" hidden>
+          <h1 class="pane-title">短信与 USSD</h1>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">USSD 指令</h2>
+              <span class="badge muted" id="ussd-avail-badge">USB 可用</span>
+            </div>
+            <div class="settings-group">
+              <form id="form-ussd" class="setting-row" novalidate>
+                <label class="row-label" for="ussd-code">USSD 代码</label>
+                <div class="row-control">
+                  <input type="text" id="ussd-code" name="code" class="input-sm" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="*101#">
+                  <button type="submit" class="btn btn-primary btn-sm" id="btn-ussd-send">发送</button>
+                </div>
+              </form>
+              <pre id="ussd-response" class="ussd-out" hidden></pre>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">短信收件箱</h2>
+              <div class="inline-actions">
+                <span class="badge muted" id="sms-count-badge">0 条</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-sms-refresh">刷新</button>
+                <button type="button" class="btn btn-danger-ghost btn-xs" id="btn-sms-delete" disabled>删除</button>
+              </div>
+            </div>
+            <div class="settings-group">
+              <div id="sms-list" class="sms-list" aria-live="polite">
+                <div class="empty-block">打开后自动加载短信</div>
+              </div>
+              <div class="pagination-bar">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-sms-prev" disabled>上一页</button>
+                <span class="pagination-info" id="sms-page-info">第 1 / 1 页</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-sms-next" disabled>下一页</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="settings-group disclosure-group">
+            <summary class="disclosure-summary">
+              <span>发送新短信</span>
+              <span class="disclosure-chevron" aria-hidden="true"></span>
+            </summary>
+            <form id="form-sms-send" class="disclosure-body" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="sms-phone">收件号码</label>
+                <input type="text" id="sms-phone" name="phone" class="input-mid" inputmode="tel" required autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="10086">
+              </div>
+              <div class="setting-row row-stack">
+                <label class="row-label" for="sms-content">短信内容</label>
+                <textarea id="sms-content" name="content" rows="3" required placeholder="输入要发送的内容"></textarea>
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-sms-send">发送短信</button>
+              </div>
+            </form>
+          </details>
+        </section>
+
+        <!-- 7. 局域网与安全 -->
+        <section class="pane" id="panel-lan" aria-labelledby="tab-lan" hidden>
+          <h1 class="pane-title">局域网与安全</h1>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">当前状态</h2>
+            </div>
+            <div class="settings-group">
+              <dl class="kv-list">
+                <div class="kv-row">
+                  <dt>接口模式</dt>
+                  <dd id="lan-cur-mode">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>本机 IPv4</dt>
+                  <dd id="lan-cur-ip" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>子网掩码</dt>
+                  <dd class="mono">255.255.255.0</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>地址池容量</dt>
+                  <dd id="lan-pool-count" class="mono">--</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">网关与 DHCP 地址池</h2>
+            </div>
+            <form id="form-dhcp" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="lan-gw">网关地址</label>
+                <input type="text" id="lan-gw" name="gateway_ip" class="input-mid" required inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="192.168.0.1">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="lan-start">起始地址</label>
+                <input type="text" id="lan-start" name="dhcp_start" class="input-mid" required inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="192.168.0.2">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="lan-end">
+                  <span class="row-label">结束地址</span>
+                  <span class="field-error" id="lan-err" aria-live="polite"></span>
+                </label>
+                <input type="text" id="lan-end" name="dhcp_end" class="input-mid" required inputmode="decimal" autocorrect="off" spellcheck="false" placeholder="192.168.0.99">
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-lan-save">保存</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">MTU 调优</h2>
+              <span class="badge muted" id="mtu-live-badge">--</span>
+            </div>
+            <form id="form-mtu" class="settings-group" novalidate>
+              <div class="setting-row">
+                <label class="row-copy" for="mtu-v4">
+                  <span class="row-label">IPv4 MTU</span>
+                  <span class="row-sub">范围 1280–1500，默认 1500</span>
+                </label>
+                <input type="text" id="mtu-v4" name="mtu_v4" class="input-sm" inputmode="numeric" autocorrect="off" spellcheck="false" placeholder="1500">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="mtu-v6">
+                  <span class="row-label">IPv6 MTU</span>
+                  <span class="row-sub">范围 1280–1500，默认 1500</span>
+                </label>
+                <input type="text" id="mtu-v6" name="mtu_v6" class="input-sm" inputmode="numeric" autocorrect="off" spellcheck="false" placeholder="1500">
+              </div>
+              <div class="group-footer">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-mtu-1420">防分片 1420</button>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-mtu-save">应用 MTU</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">公网 IPv6 与硬件防火墙</h2>
+              <span class="badge muted" id="fw-chain-badge">0 条规则</span>
+            </div>
+            <div class="settings-group">
+              <div class="setting-row">
+                <span class="row-label">当前公网 IPv6</span>
+                <span class="row-value mono wrap-anywhere" id="fw-ipv6-addr">--</span>
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="fw-ipv6-shield">
+                  <span class="row-label">公网 IPv6 高危入站拦截</span>
+                  <span class="row-sub">硬件拦截外网主动访问 1–1024、3389、5900 端口，不影响正常上网与回包</span>
+                </label>
+                <input type="checkbox" id="fw-ipv6-shield" switch role="switch">
+              </div>
+            </div>
+          </div>
+
+          <details class="settings-group disclosure-group" id="fw-custom-details">
+            <summary class="disclosure-summary">
+              <span>自定义硬件端口过滤规则</span>
+              <span class="disclosure-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="disclosure-body">
+              <form id="form-fw-rule">
+                <div class="setting-row row-wrap">
+                  <span class="row-label">新增规则</span>
+                  <div class="row-control wrap-ctrl">
+                    <select id="fw-family" class="input-xs" aria-label="协议族">
+                      <option value="ipv6">IPv6</option>
+                      <option value="ipv4">IPv4</option>
+                    </select>
+                    <select id="fw-proto" class="input-xs" aria-label="传输协议">
+                      <option value="6">TCP</option>
+                      <option value="17">UDP</option>
+                    </select>
+                    <input type="text" id="fw-pstart" class="input-xs" inputmode="numeric" placeholder="起始端口">
+                    <input type="text" id="fw-pend" class="input-xs" inputmode="numeric" placeholder="结束端口">
+                    <select id="fw-action" class="input-xs" aria-label="动作">
+                      <option value="deny">拦截</option>
+                      <option value="permit">放行</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary btn-sm" id="btn-fw-add">添加</button>
+                  </div>
+                </div>
+              </form>
+              <ul id="fw-rules-list" class="backup-list"></ul>
+            </div>
+          </details>
+        </section>
+
+        <!-- 8. 系统与备份 -->
+        <section class="pane" id="panel-system" aria-labelledby="tab-system" hidden>
+          <h1 class="pane-title">系统与备份</h1>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">关于本机</h2>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-toggle-ids" aria-pressed="false">显示完整标识</button>
+            </div>
+            <div class="settings-group">
+              <dl class="kv-list">
+                <div class="kv-row">
+                  <dt>主控与系统</dt>
+                  <dd id="sys-platform" class="mono">UIS8310 · Mocor RTOS</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>软件版本</dt>
+                  <dd id="sys-sw" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>硬件版本</dt>
+                  <dd id="sys-hw" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>设备版本</dt>
+                  <dd id="sys-dev" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>MAC 地址</dt>
+                  <dd id="sys-mac" class="mono">--</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>IMEI</dt>
+                  <dd id="sys-imei" class="mono">••••••••</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>IMSI</dt>
+                  <dd id="sys-imsi" class="mono">••••••••</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>ICCID</dt>
+                  <dd id="sys-iccid" class="mono">••••••••</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>序列号</dt>
+                  <dd id="sys-sn" class="mono">••••••••</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">无人值守与节能</h2>
+              <span class="badge muted" id="power-policy-badge">USB 可用</span>
+            </div>
+            <form id="form-power-policy" class="settings-group">
+              <div class="setting-row">
+                <label class="row-copy" for="sys-autopoweron">
+                  <span class="row-label">通电自动开机</span>
+                  <span class="row-sub">断电或耗尽关机后，接通 USB 供电自动开机联网</span>
+                </label>
+                <input type="checkbox" id="sys-autopoweron" switch role="switch">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="sys-sleep">
+                  <span class="row-label">空闲深度休眠</span>
+                  <span class="row-sub">无数据活动时允许系统进入低功耗休眠</span>
+                </label>
+                <input type="checkbox" id="sys-sleep" switch role="switch">
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-power-policy-save">保存策略</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">固件与配置备份</h2>
+            </div>
+            <div class="settings-group">
+              <div class="setting-row">
+                <div class="row-copy">
+                  <span class="row-label">创建完整备份快照</span>
+                  <span class="row-sub">保存 WebUI 与只读配置到本地 backups/</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-run-backup">立即备份</button>
+              </div>
+              <ul id="backup-list" class="backup-list">
+                <li class="empty-block">暂无本地备份记录</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">后台连接凭据</h2>
+            </div>
+            <div class="settings-group">
+              <div class="setting-row">
+                <div class="row-copy">
+                  <span class="row-label">后台登录凭据与网关</span>
+                  <span class="row-sub" id="sys-auth-status">未保存本地凭据 · 网关自动检测</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-open-login">配置凭据</button>
+              </div>
+            </div>
+          </div>
+
+          <details class="settings-group disclosure-group">
+            <summary class="disclosure-summary">
+              <span>修改后台登录密码</span>
+              <span class="disclosure-chevron" aria-hidden="true"></span>
+            </summary>
+            <form id="form-password" class="disclosure-body" novalidate>
+              <div class="setting-row">
+                <label class="row-label" for="pwd-old">当前密码</label>
+                <input type="password" id="pwd-old" name="old_password" class="input-mid" required autocomplete="current-password">
+              </div>
+              <div class="setting-row">
+                <label class="row-label" for="pwd-new">新密码</label>
+                <input type="password" id="pwd-new" name="new_password" class="input-mid" required minlength="4" maxlength="20" pattern="[A-Za-z0-9]{4,20}" autocomplete="new-password" placeholder="4–20 位字母或数字">
+              </div>
+              <div class="setting-row">
+                <label class="row-copy" for="pwd-confirm">
+                  <span class="row-label">确认新密码</span>
+                  <span class="field-error" id="pwd-err" aria-live="polite"></span>
+                </label>
+                <input type="password" id="pwd-confirm" name="confirm_password" class="input-mid" required minlength="4" maxlength="20" autocomplete="new-password">
+              </div>
+              <div class="group-footer">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-pwd-save">更新密码</button>
+              </div>
+            </form>
+          </details>
+
+          <div class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">电源管理</h2>
+            </div>
+            <div class="settings-group">
+              <div class="setting-row">
+                <div class="row-copy">
+                  <span class="row-label">重启随身 WiFi</span>
+                  <span class="row-sub">约 20–30 秒恢复连接</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-reboot">重启设备</button>
+              </div>
+              <div class="setting-row">
+                <div class="row-copy">
+                  <span class="row-label">关机</span>
+                  <span class="row-sub">需长按电源键重新开机</span>
+                </div>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-poweroff">关机</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 原生确认对话框 -->
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+    <h1 id="confirm-title" class="dialog-title">确认操作</h1>
+    <p id="confirm-desc" class="dialog-desc"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary btn-sm" autofocus>取消</button>
+      <button type="submit" value="confirm" class="btn btn-danger btn-sm" id="confirm-submit-btn">确认</button>
+    </form>
+  </dialog>
+
+  <!-- 改备注对话框 -->
+  <dialog id="nickname-dialog" closedby="any" aria-labelledby="nick-title">
+    <h1 id="nick-title" class="dialog-title">修改备注</h1>
+    <form method="dialog" id="form-nickname">
+      <div class="dialog-field">
+        <label for="nick-input" class="row-label">套餐备注</label>
+        <input type="text" id="nick-input" maxlength="64" autofocus placeholder="例如：主力保号卡">
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm">取消</button>
+        <button type="submit" value="save" class="btn btn-primary btn-sm">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 终端限速对话框 -->
+  <dialog id="ratelimit-dialog" closedby="any" aria-labelledby="rl-title">
+    <h1 id="rl-title" class="dialog-title">终端上下行限速</h1>
+    <p id="rl-target-desc" class="dialog-desc mono"></p>
+    <form method="dialog" id="form-ratelimit">
+      <div class="dialog-field">
+        <label for="rl-up" class="row-label">上行限速（KB/s，留空或 0 不限速）</label>
+        <input type="text" id="rl-up" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="dialog-field">
+        <label for="rl-down" class="row-label">下行限速（KB/s，留空或 0 不限速）</label>
+        <input type="text" id="rl-down" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary btn-sm">取消</button>
+        <button type="submit" value="clear" class="btn btn-ghost btn-sm">解除限速</button>
+        <button type="submit" value="save" class="btn btn-primary btn-sm">应用</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 后台连接凭据对话框 -->
+  <dialog id="login-dialog" closedby="any" aria-labelledby="login-title">
+    <h1 id="login-title" class="dialog-title">连接与后台凭据</h1>
+    <p class="dialog-desc">凭据仅保存在本机安全存储中，用于登录随身 WiFi 管理后台。</p>
+    <form id="form-login" novalidate>
+      <div class="dialog-field">
+        <label for="login-user" class="row-label">管理员账号</label>
+        <input type="text" id="login-user" name="username" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" value="admin">
+      </div>
+      <div class="dialog-field">
+        <label for="login-pass" class="row-label">后台管理密码</label>
+        <div class="secret-input">
+          <input type="password" id="login-pass" name="password" autocomplete="current-password" placeholder="输入随身 WiFi 后台密码">
+          <button type="button" class="btn btn-ghost btn-xs toggle-secret" data-target="login-pass" aria-pressed="false">显示</button>
+        </div>
+      </div>
+      <div class="dialog-field">
+        <label for="login-gw" class="row-label">网关地址（可选）</label>
+        <input type="text" id="login-gw" name="gateway" inputmode="decimal" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="留空自动检测（默认 192.168.0.1）">
+      </div>
+      <p id="login-err" class="field-error" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" id="btn-login-cancel" class="btn btn-secondary btn-sm">取消</button>
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-sm">保存并连接</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 非阻塞状态提示 -->
+  <div id="status-toast" role="status" aria-live="polite" class="toast" hidden></div>
+
+  <script src="/app.js?v=13"></script>
+</body>
+</html>
