@@ -149,3 +149,7 @@ cd android
 
 - 本项目为社区个人开源工具，与联想（Lenovo）或紫光展锐（Unisoc）无官方关联。涉及锁频段、防火墙、MTU 与 eSIM 操作存在网络中断或硬件风险，请充分了解后果后自行使用。
 - 本项目基于 [GNU General Public License v3.0 (GPL-3.0)](LICENSE) 开源发布。变更记录请参阅 [CHANGELOG.md](CHANGELOG.md)。
+
+## 社区支持
+
+- Linux.Do 中文社区
